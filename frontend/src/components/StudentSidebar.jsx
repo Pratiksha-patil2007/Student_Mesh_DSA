@@ -1,0 +1,91 @@
+
+import {
+  LayoutDashboard,
+  UserRound,
+  Code,
+  Target,
+  GraduationCap,
+  Users,
+  Network,
+  MessageCircle,
+  Route,
+  TrendingUp,
+  CalendarDays,
+  Bell,
+  Settings,
+  ChevronLeft,
+  ChevronRight,
+  LogOut,
+  BookOpen,
+} from "lucide-react";
+
+const menuItems = [
+  { name: "Dashboard", icon: LayoutDashboard },
+  { name: "My Profile", icon: UserRound },
+  { name: "My Skills", icon: Code },
+  { name: "Learning Goals", icon: Target },
+  { name: "Find Mentors", icon: GraduationCap },
+  { name: "Skill Matching", icon: Network },
+  { name: "Connections", icon: Users },
+  { name: "Messages", icon: MessageCircle },
+  { name: "Learning Paths", icon: Route },
+  { name: "My Progress", icon: TrendingUp },
+  { name: "Learning Sessions", icon: CalendarDays },
+  { name: "Notifications", icon: Bell },
+  { name: "Settings", icon: Settings },
+];
+
+function StudentSidebar({ collapsed, setCollapsed }) {
+  const activeItem = "Dashboard";
+
+  return (
+    <aside className={`student-sidebar ${collapsed ? "collapsed" : ""}`}>
+
+      <div className="sidebar-logo">
+        <div className="sidebar-logo-icon">
+          <BookOpen size={23} />
+        </div>
+
+        {!collapsed && (
+          <span className="sidebar-logo-text">StudentMesh</span>
+        )}
+      </div>
+
+      <button
+        className="sidebar-toggle"
+        onClick={() => setCollapsed(!collapsed)}
+        title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+      >
+        {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+      </button>
+
+      <nav className="sidebar-nav">
+        {menuItems.map((item) => {
+          const Icon = item.icon;
+
+          return (
+            <button
+              key={item.name}
+              className={`sidebar-menu-item ${
+                activeItem === item.name ? "active" : ""
+              }`}
+              title={collapsed ? item.name : ""}
+            >
+              <Icon size={19} />
+
+              {!collapsed && <span>{item.name}</span>}
+            </button>
+          );
+        })}
+      </nav>
+
+      <button className="sidebar-logout">
+        <LogOut size={19} />
+        {!collapsed && <span>Logout</span>}
+      </button>
+
+    </aside>
+  );
+}
+
+export default StudentSidebar;
