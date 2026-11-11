@@ -7,7 +7,7 @@ require("dotenv").config();
 
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
-
+const skillRoutes = require("./routes/skillRoutes");
 const app = express();
 
 // Middleware
@@ -16,7 +16,7 @@ app.use(express.json());
 
 // Authentication Routes
 app.use("/api/auth", authRoutes);
-
+app.use("/api/skills", skillRoutes);
 // Test route
 app.get("/", (req, res) => {
   res.send("Student Mesh Backend is Running!");

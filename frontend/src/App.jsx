@@ -5,6 +5,7 @@ import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
 import StudentDashboard from "./pages/StudentDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
+import MySkills from "./pages/MySkills";
 function App() {
   return (
     <BrowserRouter>
@@ -14,6 +15,7 @@ function App() {
         <Route path="/register" element={<Signup />} />
         <Route path="/student-dashboard" element={<StudentDashboard />} />  
         <Route path="/admin-dashboard" element={<AdminDashboard />} />  
+        <Route path="/my-skills" element={<MySkills />} />
       </Routes>
     </BrowserRouter>
   );

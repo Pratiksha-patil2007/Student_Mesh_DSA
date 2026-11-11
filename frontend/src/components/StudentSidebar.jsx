@@ -1,4 +1,6 @@
 
+import { useLocation, useNavigate } from "react-router-dom";
+
 import {
   LayoutDashboard,
   UserRound,
@@ -20,9 +22,9 @@ import {
 } from "lucide-react";
 
 const menuItems = [
-  { name: "Dashboard", icon: LayoutDashboard },
+  { name: "Dashboard", icon: LayoutDashboard, path: "/student-dashboard" },
   { name: "My Profile", icon: UserRound },
-  { name: "My Skills", icon: Code },
+  { name: "My Skills", icon: Code, path: "/my-skills" },
   { name: "Learning Goals", icon: Target },
   { name: "Find Mentors", icon: GraduationCap },
   { name: "Skill Matching", icon: Network },
@@ -36,11 +38,14 @@ const menuItems = [
 ];
 
 function StudentSidebar({ collapsed, setCollapsed }) {
-  const activeItem = "Dashboard";
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const activeItem =
+    location.pathname === "/my-skills" ? "My Skills" : "Dashboard";
 
   return (
     <aside className={`student-sidebar ${collapsed ? "collapsed" : ""}`}>
-
       <div className="sidebar-logo">
         <div className="sidebar-logo-icon">
           <BookOpen size={23} />
@@ -56,7 +61,11 @@ function StudentSidebar({ collapsed, setCollapsed }) {
         onClick={() => setCollapsed(!collapsed)}
         title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
       >
-        {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+        {collapsed ? (
+          <ChevronRight size={18} />
+        ) : (
+          <ChevronLeft size={18} />
+        )}
       </button>
 
       <nav className="sidebar-nav">
@@ -70,6 +79,11 @@ function StudentSidebar({ collapsed, setCollapsed }) {
                 activeItem === item.name ? "active" : ""
               }`}
               title={collapsed ? item.name : ""}
+              onClick={() => {
+                if (item.path) {
+                  navigate(item.path);
+                }
+              }}
             >
               <Icon size={19} />
 
@@ -83,7 +97,6 @@ function StudentSidebar({ collapsed, setCollapsed }) {
         <LogOut size={19} />
         {!collapsed && <span>Logout</span>}
       </button>
-
     </aside>
   );
 }
