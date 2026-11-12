@@ -5,9 +5,12 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const skillRoutes = require("./routes/skillRoutes");
+const learningGoalRoutes = require("./routes/learningGoalRoutes");
+const mentorRoutes = require("./routes/mentorRoutes");
 const app = express();
 
 // Middleware
@@ -17,6 +20,8 @@ app.use(express.json());
 // Authentication Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/skills", skillRoutes);
+app.use("/api/learning-goals", learningGoalRoutes);
+app.use("/api/mentors", mentorRoutes);
 // Test route
 app.get("/", (req, res) => {
   res.send("Student Mesh Backend is Running!");

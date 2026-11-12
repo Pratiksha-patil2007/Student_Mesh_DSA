@@ -6,6 +6,8 @@ import Signup from "./pages/auth/Signup";
 import StudentDashboard from "./pages/StudentDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import MySkills from "./pages/MySkills";
+import LearningGoals from "./pages/LearningGoals";
+import FindMentors from "./pages/FindMentors";
 function App() {
   return (
     <BrowserRouter>
@@ -16,7 +18,10 @@ function App() {
         <Route path="/student-dashboard" element={<StudentDashboard />} />  
         <Route path="/admin-dashboard" element={<AdminDashboard />} />  
         <Route path="/my-skills" element={<MySkills />} />
+        <Route path="/learning-goals" element={<LearningGoals />} />
+        <Route path="/find-mentors" element={<FindMentors />} />  
       </Routes>
+
     </BrowserRouter>
   );
 }

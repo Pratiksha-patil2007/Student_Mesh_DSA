@@ -25,8 +25,8 @@ const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard, path: "/student-dashboard" },
   { name: "My Profile", icon: UserRound },
   { name: "My Skills", icon: Code, path: "/my-skills" },
-  { name: "Learning Goals", icon: Target },
-  { name: "Find Mentors", icon: GraduationCap },
+  { name: "Learning Goals", icon: Target, path: "/learning-goals" },
+  { name: "Find Mentors", icon: Users, path: "/find-mentors" },
   { name: "Skill Matching", icon: Network },
   { name: "Connections", icon: Users },
   { name: "Messages", icon: MessageCircle },
@@ -42,7 +42,13 @@ function StudentSidebar({ collapsed, setCollapsed }) {
   const location = useLocation();
 
   const activeItem =
-    location.pathname === "/my-skills" ? "My Skills" : "Dashboard";
+  location.pathname === "/my-skills"
+    ? "My Skills"
+    : location.pathname === "/learning-goals"
+    ? "Learning Goals"
+    : location.pathname === "/find-mentors"
+    ? "Find Mentors"
+    : "Dashboard";
 
   return (
     <aside className={`student-sidebar ${collapsed ? "collapsed" : ""}`}>
