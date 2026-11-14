@@ -27,8 +27,8 @@ const menuItems = [
   { name: "My Skills", icon: Code, path: "/my-skills" },
   { name: "Learning Goals", icon: Target, path: "/learning-goals" },
   { name: "Find Mentors", icon: Users, path: "/find-mentors" },
-  { name: "Skill Matching", icon: Network },
-  { name: "Connections", icon: Users },
+{ name: "Skill Matching", icon: Network, path: "/skill-matching" }, 
+ { name: "Connections", icon: Users, path: "/connections" },
   { name: "Messages", icon: MessageCircle },
   { name: "Learning Paths", icon: Route },
   { name: "My Progress", icon: TrendingUp },
@@ -48,6 +48,10 @@ function StudentSidebar({ collapsed, setCollapsed }) {
     ? "Learning Goals"
     : location.pathname === "/find-mentors"
     ? "Find Mentors"
+    : location.pathname === "/skill-matching"
+    ? "Skill Matching"
+    : location.pathname === "/connections"
+    ? "Connections"
     : "Dashboard";
 
   return (

@@ -8,6 +8,8 @@ import AdminDashboard from "./pages/AdminDashboard";
 import MySkills from "./pages/MySkills";
 import LearningGoals from "./pages/LearningGoals";
 import FindMentors from "./pages/FindMentors";
+import SkillMatching from "./pages/SkillMatching";
+import Connections from "./pages/Connections";
 function App() {
   return (
     <BrowserRouter>
@@ -20,6 +22,8 @@ function App() {
         <Route path="/my-skills" element={<MySkills />} />
         <Route path="/learning-goals" element={<LearningGoals />} />
         <Route path="/find-mentors" element={<FindMentors />} />  
+        <Route path="/skill-matching" element={<SkillMatching />} />
+        <Route path="/connections" element={<Connections />} />
       </Routes>
 
     </BrowserRouter>

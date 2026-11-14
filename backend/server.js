@@ -11,6 +11,8 @@ const authRoutes = require("./routes/authRoutes");
 const skillRoutes = require("./routes/skillRoutes");
 const learningGoalRoutes = require("./routes/learningGoalRoutes");
 const mentorRoutes = require("./routes/mentorRoutes");
+const skillMatchingRoutes = require("./routes/skillMatchingRoutes");
+const connectionRoutes = require("./routes/connectionRoutes");
 const app = express();
 
 // Middleware
@@ -22,6 +24,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/skills", skillRoutes);
 app.use("/api/learning-goals", learningGoalRoutes);
 app.use("/api/mentors", mentorRoutes);
+app.use("/api/skill-matching", skillMatchingRoutes);
+app.use("/api/connections", connectionRoutes);
 // Test route
 app.get("/", (req, res) => {
   res.send("Student Mesh Backend is Running!");
