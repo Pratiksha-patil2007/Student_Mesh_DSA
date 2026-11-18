@@ -10,6 +10,7 @@ import LearningGoals from "./pages/LearningGoals";
 import FindMentors from "./pages/FindMentors";
 import SkillMatching from "./pages/SkillMatching";
 import Connections from "./pages/Connections";
+import Messages from "./pages/Messages";  
 function App() {
   return (
     <BrowserRouter>
@@ -24,6 +25,7 @@ function App() {
         <Route path="/find-mentors" element={<FindMentors />} />  
         <Route path="/skill-matching" element={<SkillMatching />} />
         <Route path="/connections" element={<Connections />} />
+        <Route path="/messages" element={<Messages />} /> 
       </Routes>
 
     </BrowserRouter>
