@@ -1,6 +1,6 @@
-
 const dns = require("dns");
-dns.setServers(["10.167.46.38"]);
+
+dns.setServers(["192.168.0.1"]);
 
 const express = require("express");
 const cors = require("cors");
@@ -29,7 +29,7 @@ const skillMatchingRoutes = require("./routes/skillMatchingRoutes");
 const connectionRoutes = require("./routes/connectionRoutes");
 const conversationRoutes = require("./routes/conversationRoutes");
 const messageRoutes = require("./routes/messageRoutes");
-
+const learningPathRoutes = require("./routes/learningPathRoutes");
 // Express and HTTP server
 const app = express();
 const server = http.createServer(app);
@@ -104,7 +104,7 @@ app.use("/api/learning-goals", learningGoalRoutes);
 app.use("/api/mentors", mentorRoutes);
 app.use("/api/skill-matching", skillMatchingRoutes);
 app.use("/api/connections", connectionRoutes);
-
+app.use("/api/learning-paths", learningPathRoutes);
 app.get("/", (req, res) => {
   res.send("Student Mesh Backend is Running!");
 });

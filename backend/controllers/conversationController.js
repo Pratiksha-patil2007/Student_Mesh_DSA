@@ -241,4 +241,5 @@ const sendMessage = async (req, res) => {
 module.exports = {
   createOrGetConversation,
     getMyConversations, 
+sendMessage,
 };
