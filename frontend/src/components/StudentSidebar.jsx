@@ -6,11 +6,9 @@ import {
   UserRound,
   Code,
   Target,
-  GraduationCap,
   Users,
   Network,
   MessageCircle,
-  Route,
   TrendingUp,
   CalendarDays,
   Bell,
@@ -27,11 +25,10 @@ const menuItems = [
   { name: "My Skills", icon: Code, path: "/my-skills" },
   { name: "Learning Goals", icon: Target, path: "/learning-goals" },
   { name: "Find Mentors", icon: Users, path: "/find-mentors" },
-{ name: "Skill Matching", icon: Network, path: "/skill-matching" }, 
- { name: "Connections", icon: Users, path: "/connections" },
+  { name: "Skill Matching", icon: Network, path: "/skill-matching" },
+  { name: "Connections", icon: Users, path: "/connections" },
   { name: "Messages", icon: MessageCircle, path: "/messages" },
-  { name: "Learning Paths",  icon: BookOpen, path: "/learning-paths",},
-  { name: "Learning Paths", icon: Route },
+  { name: "Learning Paths", icon: BookOpen, path: "/learning-paths" },
   { name: "My Progress", icon: TrendingUp },
   { name: "Learning Sessions", icon: CalendarDays },
   { name: "Notifications", icon: Bell },
@@ -42,20 +39,22 @@ function StudentSidebar({ collapsed, setCollapsed }) {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const activeItem =
-  location.pathname === "/my-skills"
-    ? "My Skills"
-    : location.pathname === "/learning-goals"
-    ? "Learning Goals"
-    : location.pathname === "/find-mentors"
-    ? "Find Mentors"
-    : location.pathname === "/skill-matching"
-    ? "Skill Matching"
-    : location.pathname === "/connections"
-    ? "Connections"
-    : location.pathname === "/messages"
-    ? "Messages"
-    : "Dashboard";
+  const getActiveItem = () => {
+    const path = location.pathname;
+
+    if (path.startsWith("/learning-paths")) return "Learning Paths";
+    if (path === "/my-skills") return "My Skills";
+    if (path === "/learning-goals") return "Learning Goals";
+    if (path === "/find-mentors") return "Find Mentors";
+    if (path === "/skill-matching") return "Skill Matching";
+    if (path === "/connections") return "Connections";
+    if (path === "/messages") return "Messages";
+    if (path === "/student-dashboard") return "Dashboard";
+
+    return "";
+  };
+
+  const activeItem = getActiveItem();
 
   return (
     <aside className={`student-sidebar ${collapsed ? "collapsed" : ""}`}>
@@ -93,13 +92,10 @@ function StudentSidebar({ collapsed, setCollapsed }) {
               }`}
               title={collapsed ? item.name : ""}
               onClick={() => {
-                if (item.path) {
-                  navigate(item.path);
-                }
+                if (item.path) navigate(item.path);
               }}
             >
               <Icon size={19} />
-
               {!collapsed && <span>{item.name}</span>}
             </button>
           );

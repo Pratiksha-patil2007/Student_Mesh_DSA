@@ -69,9 +69,15 @@ function App() {
           element={<LearningPaths />}
         />
 
+        {/* Complete Learning Path Details */}
+        <Route
+          path="/learning-paths/:pathId"
+          element={<TopicDetails />}
+        />
+
         {/* Individual Topic Details */}
         <Route
-          path="/learning-paths/:goalId/topics/:topicId"
+          path="/learning-paths/:pathId/topics/:topicId"
           element={<TopicDetails />}
         />
       </Routes>
