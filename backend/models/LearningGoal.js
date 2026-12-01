@@ -1,6 +1,6 @@
 
 const mongoose = require("mongoose");
-
+const LearningGoal = require("../models/LearningGoal");
 const learningGoalSchema = new mongoose.Schema(
   {
     student: {

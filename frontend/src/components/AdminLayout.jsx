@@ -7,7 +7,7 @@ function AdminLayout({ children }) {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className={`admin-dashboard-layout ${collapsed ? "sidebar-collapsed" : ""}`}>
+    <div className="admin-dashboard-layout">
       <AdminSidebar
         collapsed={collapsed}
         setCollapsed={setCollapsed}
@@ -15,6 +15,7 @@ function AdminLayout({ children }) {
 
       <div className="admin-main-area">
         <AdminTopbar />
+
         <main className="admin-page-content">
           {children}
         </main>

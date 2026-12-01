@@ -37,7 +37,35 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+phone: {
+  type: String,
+  default: "",
+},
 
+department: {
+  type: String,
+  default: "",
+},
+
+course: {
+  type: String,
+  default: "",
+},
+
+academicYear: {
+  type: String,
+  default: "",
+},
+
+bio: {
+  type: String,
+  default: "",
+},
+
+location: {
+  type: String,
+  default: "",
+},
     knownSkills: [
       {
         type: String,

@@ -294,7 +294,36 @@ function TopicDetails() {
       setError(err.message);
     }
   };
+const handleDeleteLearningPath = async () => {
+  const confirmed = window.confirm(
+    "Are you sure you want to delete this entire Learning Path? All topics and learner progress will also be deleted. This action cannot be undone."
+  );
 
+  if (!confirmed) return;
+
+  try {
+    setError("");
+    setSuccess("");
+
+    const response = await fetch(
+      `${API_URL}/learning-paths/${pathId}`,
+      {
+        method: "DELETE",
+        headers: requestHeaders,
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Unable to delete learning path.");
+    }
+
+    navigate("/learning-paths");
+  } catch (err) {
+    setError(err.message);
+  }
+};
   // ==========================================
   // MARK TOPIC COMPLETE
   // ==========================================
@@ -372,35 +401,57 @@ function TopicDetails() {
           ← Back to Learning Paths
         </button>
 
-        <div style={styles.header}>
-          <div>
-            <span style={styles.subject}>
-              {learningPath.subject}
-            </span>
+       <div
+  style={{
+    ...styles.header,
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    gap: "20px",
+    flexWrap: "wrap",
+  }}
+>
+  <div style={{ flex: 1 }}>
+    <span style={styles.subject}>
+      {learningPath.subject}
+    </span>
 
-            <h1 style={styles.heading}>
-              {learningPath.title}
-            </h1>
+    <h1 style={styles.heading}>
+      {learningPath.title}
+    </h1>
 
-            <p style={styles.description}>
-              {learningPath.description || "No description provided."}
-            </p>
+    <p style={styles.description}>
+      {learningPath.description || "No description provided."}
+    </p>
 
-            <p style={styles.meta}>
-              Created by:{" "}
-              <strong>
-                {learningPath.creator?.fullName || "Student"}
-              </strong>
-            </p>
+    <p style={styles.meta}>
+      Created by:{" "}
+      <strong>
+        {learningPath.creator?.fullName || "Student"}
+      </strong>
+    </p>
 
-            <p style={styles.meta}>
-              Assigned to:{" "}
-              <strong>
-                {learningPath.learner?.fullName || "Student"}
-              </strong>
-            </p>
-          </div>
-        </div>
+    <p style={styles.meta}>
+      Assigned to:{" "}
+      <strong>
+        {learningPath.learner?.fullName || "Student"}
+      </strong>
+    </p>
+  </div>
+
+  {isCreator && (
+    <button
+      style={{
+        ...styles.deleteButton,
+        whiteSpace: "nowrap",
+        height: "fit-content",
+      }}
+      onClick={handleDeleteLearningPath}
+    >
+      Delete Learning Path
+    </button>
+  )}
+</div>
 
         {/* PROGRESS */}
 

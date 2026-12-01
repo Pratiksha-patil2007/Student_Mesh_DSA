@@ -287,47 +287,54 @@ const clearFilters = () => {
 </span>
           </div>
 
-          <div className="skills-filters">
-            <div className="skills-search">
-              <Search size={18} />
-              <input
-                type="text"
-                placeholder="Search your skills..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </div>
+           
+<div className="skills-filters">
+  <div className="skills-search">
+    <Search size={18} />
+    <input
+      type="text"
+      placeholder="Search your skills..."
+      value={search}
+      onChange={(e) => setSearch(e.target.value)}
+    />
+  </div>
 
-            <select
-              value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
-            >
-                {hasActiveFilters && (
-  <button
-    type="button"
-    className="skills-clear-btn"
-    onClick={clearFilters}
+  <select
+    value={categoryFilter}
+    onChange={(e) => setCategoryFilter(e.target.value)}
   >
-    <X size={15} />
-    Clear Filters
-  </button>
-)}
-              <option value="All">All Categories</option>
-              {categories.map((category) => (
-                <option key={category} value={category}>{category}</option>
-              ))}
-            </select>
+    <option value="All">All Categories</option>
+    {categories.map((category) => (
+      <option key={category} value={category}>
+        {category}
+      </option>
+    ))}
+  </select>
 
-            <select
-              value={levelFilter}
-              onChange={(e) => setLevelFilter(e.target.value)}
-            >
-              <option value="All">All Levels</option>
-              {proficiencyLevels.map((level) => (
-                <option key={level} value={level}>{level}</option>
-              ))}
-            </select>
-          </div>
+  <select
+    value={levelFilter}
+    onChange={(e) => setLevelFilter(e.target.value)}
+  >
+    <option value="All">All Levels</option>
+    {proficiencyLevels.map((level) => (
+      <option key={level} value={level}>
+        {level}
+      </option>
+    ))}
+  </select>
+
+  {hasActiveFilters && (
+    <button
+      type="button"
+      className="skills-clear-btn"
+      onClick={clearFilters}
+    >
+      <X size={15} />
+      Clear Filters
+    </button>
+  )}
+</div>
+
 
           {loading ? (
             <div className="skills-message">

@@ -21,7 +21,7 @@ import {
 
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard, path: "/student-dashboard" },
-  { name: "My Profile", icon: UserRound },
+{ name: "My Profile", icon: UserRound, path: "/my-profile" },
   { name: "My Skills", icon: Code, path: "/my-skills" },
   { name: "Learning Goals", icon: Target, path: "/learning-goals" },
   { name: "Find Mentors", icon: Users, path: "/find-mentors" },
@@ -29,10 +29,10 @@ const menuItems = [
   { name: "Connections", icon: Users, path: "/connections" },
   { name: "Messages", icon: MessageCircle, path: "/messages" },
   { name: "Learning Paths", icon: BookOpen, path: "/learning-paths" },
-  { name: "My Progress", icon: TrendingUp },
-  { name: "Learning Sessions", icon: CalendarDays },
-  { name: "Notifications", icon: Bell },
-  { name: "Settings", icon: Settings },
+ { name: "My Progress", icon: TrendingUp, path: "/my-progress" },
+{ name: "Learning Sessions", icon: CalendarDays, path: "/learning-sessions" },  
+{ name: "Notifications", icon: Bell, path: "/student/notifications" },
+{ name: "Settings", icon: Settings, path: "/student/settings" },
 ];
 
 function StudentSidebar({ collapsed, setCollapsed }) {
@@ -50,7 +50,11 @@ function StudentSidebar({ collapsed, setCollapsed }) {
     if (path === "/connections") return "Connections";
     if (path === "/messages") return "Messages";
     if (path === "/student-dashboard") return "Dashboard";
-
+    if (path === "/my-progress") return "My Progress";
+    if (path === "/learning-sessions") return "Learning Sessions";
+    if (path === "/my-profile") return "My Profile";
+    if (path === "/student/notifications") return "Notifications";
+    
     return "";
   };
 

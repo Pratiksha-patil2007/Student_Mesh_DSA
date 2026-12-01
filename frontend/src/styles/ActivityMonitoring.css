@@ -1,0 +1,345 @@
+
+.activity-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  color: #1e293b;
+}
+
+.activity-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.activity-page-header h1 {
+  font-size: 27px;
+  font-weight: 750;
+  margin: 0 0 7px;
+}
+
+.activity-page-header p {
+  color: #64748b;
+  margin: 0;
+  font-size: 14px;
+}
+
+.activity-refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 9px;
+  background: #f47b20;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.activity-refresh-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.activity-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.activity-stat-card {
+  background: white;
+  border: 1px solid #e8edf3;
+  border-radius: 13px;
+  padding: 19px 15px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.activity-stat-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+}
+
+.activity-stat-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.activity-stat-icon.purple {
+  background: #f0eaff;
+  color: #805ad5;
+}
+
+.activity-stat-icon.blue {
+  background: #e8f2ff;
+  color: #3478d4;
+}
+
+.activity-stat-icon.orange {
+  background: #fff0e2;
+  color: #ed8b36;
+}
+
+.activity-stat-icon.green {
+  background: #e5f8ef;
+  color: #239b69;
+}
+
+.activity-stat-icon.pink {
+  background: #ffeaf1;
+  color: #d94c7d;
+}
+
+.activity-stat-card p {
+  color: #64748b;
+  font-size: 12px;
+  margin: 0 0 6px;
+}
+
+.activity-stat-card h2 {
+  font-size: 25px;
+  margin: 0;
+  font-weight: 750;
+}
+
+.activity-timeline-card {
+  background: white;
+  border: 1px solid #e8edf3;
+  border-radius: 14px;
+  padding: 23px;
+}
+
+.activity-timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.activity-timeline-header h2 {
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+
+.activity-timeline-header p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.activity-filter-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 0 10px;
+  color: #64748b;
+}
+
+.activity-filter-control select {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px 3px;
+  color: #334155;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.activity-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-timeline-item {
+  display: flex;
+  gap: 15px;
+  position: relative;
+  padding-bottom: 25px;
+}
+
+.activity-timeline-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 43px;
+  bottom: 0;
+  width: 2px;
+  background: #e9edf3;
+}
+
+.activity-timeline-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.activity-timeline-icon.registration {
+  background: #e8f2ff;
+  color: #3478d4;
+}
+
+.activity-timeline-icon.skill {
+  background: #fff0e2;
+  color: #ed8b36;
+}
+
+.activity-timeline-icon.learning_goal,
+.activity-timeline-icon.goal_updated {
+  background: #e5f8ef;
+  color: #239b69;
+}
+
+.activity-timeline-icon.connection_request,
+.activity-timeline-icon.connection_accepted {
+  background: #ffeaf1;
+  color: #d94c7d;
+}
+
+.activity-timeline-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+
+.activity-item-top h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.activity-timeline-content > p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0 0 11px;
+  line-height: 1.6;
+}
+
+.activity-type-badge {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.activity-type-badge.registration {
+  background: #e8f2ff;
+  color: #3478d4;
+}
+
+.activity-type-badge.skill {
+  background: #fff0e2;
+  color: #c46b1b;
+}
+
+.activity-type-badge.learning_goal,
+.activity-type-badge.goal_updated {
+  background: #e5f8ef;
+  color: #188458;
+}
+
+.activity-type-badge.connection_request,
+.activity-type-badge.connection_accepted {
+  background: #ffeaf1;
+  color: #c33e70;
+}
+
+.activity-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.activity-item-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.activity-timeline-content small {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.activity-empty {
+  padding: 45px 15px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.activity-error {
+  padding: 13px 15px;
+  border-radius: 9px;
+  background: #fff0f0;
+  color: #c03939;
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .activity-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .activity-page-header,
+  .activity-timeline-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .activity-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activity-timeline-card {
+    padding: 16px;
+  }
+
+  .activity-item-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .activity-item-meta {
+    flex-direction: column;
+    gap: 7px;
+  }
+}
+
+@media (max-width: 420px) {
+  .activity-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

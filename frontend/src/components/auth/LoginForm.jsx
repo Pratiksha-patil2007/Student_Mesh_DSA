@@ -17,7 +17,6 @@ function LoginForm() {
     setMessageType("");
 
     const form = e.currentTarget;
-
     const email = form.elements.email.value.trim();
     const password = form.elements.password.value;
 
@@ -31,10 +30,7 @@ function LoginForm() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            email,
-            password,
-          }),
+          body: JSON.stringify({ email, password }),
         }
       );
 
@@ -44,6 +40,14 @@ function LoginForm() {
         throw new Error(data.message || "Login failed.");
       }
 
+      if (!data.token || !data.user) {
+        throw new Error("Invalid login response from server.");
+      }
+
+      const role = String(data.user.role || "")
+        .trim()
+        .toLowerCase();
+
       // Save authentication details
       sessionStorage.setItem("token", data.token);
       sessionStorage.setItem("user", JSON.stringify(data.user));
@@ -51,15 +55,16 @@ function LoginForm() {
       setMessage("Login successful!");
       setMessageType("success");
 
-      // Redirect based on user role
-     // Redirect based on user role
-if (data.user?.role === "student") {
-  navigate("/student-dashboard", { replace: true });
-} else if (data.user?.role === "admin") {
-  navigate("/admin-dashboard", { replace: true });
-} else {
-  throw new Error("Invalid user role. Please contact support.");
-}
+      // Role-based dashboard redirection
+      if (role === "admin") {
+        navigate("/admin/dashboard", { replace: true });
+      } else if (role === "student") {
+        navigate("/student-dashboard", { replace: true });
+      } else {
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("user");
+        throw new Error("Invalid user role. Please contact support.");
+      }
 
     } catch (error) {
       setMessage(
@@ -68,7 +73,6 @@ if (data.user?.role === "student") {
           : error.message
       );
       setMessageType("error");
-
     } finally {
       setLoading(false);
     }

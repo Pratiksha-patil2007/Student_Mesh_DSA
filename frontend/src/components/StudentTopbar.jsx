@@ -1,5 +1,5 @@
 
-import { Search, Bell, UserRound, ChevronDown } from "lucide-react";
+import { UserRound, ChevronDown } from "lucide-react";
 
 function StudentTopbar() {
   const user = JSON.parse(sessionStorage.getItem("user") || "{}");
@@ -14,16 +14,6 @@ function StudentTopbar() {
       </div>
 
       <div className="topbar-right">
-        <div className="topbar-search">
-          <Search size={18} />
-          <input type="text" placeholder="Search anything..." />
-        </div>
-
-        <button className="topbar-icon" title="Notifications">
-          <Bell size={20} />
-          <span className="notification-dot"></span>
-        </button>
-
         <div className="topbar-profile">
           <div className="profile-avatar">
             <UserRound size={20} />

@@ -1,6 +1,17 @@
+
+require("dotenv").config();
+
+// ==========================================
+// DNS CONFIGURATION - MONGODB ATLAS
+// ==========================================
+
 const dns = require("dns");
 
-dns.setServers(["192.168.0.1"]);
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
+// ==========================================
+// IMPORTS
+// ==========================================
 
 const express = require("express");
 const cors = require("cors");
@@ -8,8 +19,6 @@ const http = require("http");
 const { Server } = require("socket.io");
 const jwt = require("jsonwebtoken");
 const mongoose = require("mongoose");
-
-require("dotenv").config();
 
 // Database
 const connectDB = require("./config/db");
@@ -30,11 +39,23 @@ const connectionRoutes = require("./routes/connectionRoutes");
 const conversationRoutes = require("./routes/conversationRoutes");
 const messageRoutes = require("./routes/messageRoutes");
 const learningPathRoutes = require("./routes/learningPathRoutes");
-// Express and HTTP server
+const progressRoutes = require("./routes/progressRoutes");
+const learningSessionRoutes = require("./routes/learningSessionRoutes");
+const adminRoutes = require("./routes/adminRoutes");
+const profileRoutes = require("./routes/profileRoutes");
+const studentNotificationRoutes = require("./routes/studentNotificationRoutes");
+
+// ==========================================
+// EXPRESS AND HTTP SERVER
+// ==========================================
+
 const app = express();
 const server = http.createServer(app);
 
-// Socket.IO configuration
+// ==========================================
+// SOCKET.IO CONFIGURATION
+// ==========================================
+
 const io = new Server(server, {
   cors: {
     origin: "http://localhost:5173",
@@ -105,6 +126,13 @@ app.use("/api/mentors", mentorRoutes);
 app.use("/api/skill-matching", skillMatchingRoutes);
 app.use("/api/connections", connectionRoutes);
 app.use("/api/learning-paths", learningPathRoutes);
+app.use("/api/progress", progressRoutes);
+app.use("/api/learning-sessions", learningSessionRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/profile", profileRoutes);
+app.use("/api/notifications", studentNotificationRoutes);
+app.use("/api/student/notifications", studentNotificationRoutes);
+
 app.get("/", (req, res) => {
   res.send("Student Mesh Backend is Running!");
 });
@@ -363,7 +391,6 @@ io.on("connection", (socket) => {
       } catch (error) {
         console.error("Message sending failed:", error.message);
 
-        // Send failure acknowledgement
         acknowledge({
           success: false,
           message: error.message || "Message could not be sent.",
@@ -402,7 +429,11 @@ const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
   try {
+    console.log("Connecting to MongoDB...");
+
     await connectDB();
+
+    console.log("MongoDB Connected Successfully");
 
     server.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
@@ -410,7 +441,7 @@ const startServer = async () => {
       console.log("Hash Map and FIFO Message Queue are ready!");
     });
   } catch (error) {
-    console.error("Server startup failed:", error);
+    console.error("MongoDB / Server startup failed:", error);
     process.exit(1);
   }
 };
