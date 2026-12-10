@@ -1,8 +1,9 @@
 
 const User = require("../models/User");
 const LearningGoal = require("../models/LearningGoal");
-
+const StudentGraph = require("../algorithms/studentGraph");
 const Connection = require("../models/Connection");
+console.log("StudentGraph imported:", typeof StudentGraph);
 // GET ALL STUDENTS
 const getAllStudents = async (req, res) => {
   try {
@@ -172,10 +173,8 @@ const adminDeleteSkill = async (req, res) => {
     });
   }
 };
-// ==========================================
-// ADMIN: GET ALL CONNECTIONS
-// ==========================================
 
+// ADMIN: GET ALL CONNECTIONS
 const getAllConnections = async (req, res) => {
   try {
     const connections = await Connection.find()
@@ -183,23 +182,20 @@ const getAllConnections = async (req, res) => {
       .populate("recipient", "fullName email college")
       .sort({ createdAt: -1 });
 
-    res.status(200).json({
+    return res.status(200).json({
       count: connections.length,
       connections,
     });
   } catch (error) {
     console.error("Get all connections error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       message: "Failed to fetch connections.",
     });
   }
 };
 
-// ==========================================
 // ADMIN: DELETE CONNECTION
-// ==========================================
-
 const adminDeleteConnection = async (req, res) => {
   try {
     const connection = await Connection.findByIdAndDelete(
@@ -212,65 +208,108 @@ const adminDeleteConnection = async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Connection removed successfully.",
     });
   } catch (error) {
     console.error("Admin delete connection error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       message: "Failed to remove connection.",
     });
   }
 };
+
 // ==========================================
-// ADMIN: STUDENT CONNECTION GRAPH (DSA)
+// ADMIN: GET ALL CONNECTIONS
 // ==========================================
 
  
 const getConnectionGraph = async (req, res) => {
   try {
-    // 1. Fetch accepted connections only
-    const connections = await Connection.find({
-      status: "accepted",
-    });
-
-    // 2. Fetch all active students
-    const students = await User.find({
+    // 1. Fetch active students
+    const activeStudents = await User.find({
       role: "student",
       status: "active",
-    }).select("_id fullName email");
+    }).select("_id fullName email role status");
 
-    // 3. GRAPH REPRESENTATION: Adjacency List
-    const graph = {};
+    // 2. Fetch accepted connections
+    const connections = await Connection.find({
+      status: "accepted",
+    }).lean();
 
-    students.forEach((student) => {
-      graph[student._id.toString()] = [];
-    });
+    // 3. Collect all user IDs from accepted connections
+    const connectionUserIds = new Set();
 
     connections.forEach((connection) => {
-      const requester = connection.requester.toString();
-      const recipient = connection.recipient.toString();
+      if (connection.requester) {
+        connectionUserIds.add(String(connection.requester));
+      }
 
-      // Undirected graph
-      if (graph[requester] && graph[recipient]) {
-        graph[requester].push(recipient);
-        graph[recipient].push(requester);
+      if (connection.recipient) {
+        connectionUserIds.add(String(connection.recipient));
       }
     });
 
-    // Student lookup for traversal results
+    // 4. Find users referenced by connections
+    const existingIds = new Set(
+      activeStudents.map((student) => student._id.toString())
+    );
+
+    const missingIds = [...connectionUserIds].filter(
+      (id) => !existingIds.has(id)
+    );
+
+    const additionalStudents = missingIds.length
+      ? await User.find({
+          _id: { $in: missingIds },
+          role: "student",
+        }).select("_id fullName email role status")
+      : [];
+
+    // 5. Combine active and referenced student accounts
+    const students = [
+      ...activeStudents,
+      ...additionalStudents,
+    ];
+
+    // 6. Initialize adjacency list
+    const graph = {};
     const studentMap = {};
 
     students.forEach((student) => {
-      studentMap[student._id.toString()] = {
-        _id: student._id.toString(),
+      const id = student._id.toString();
+
+      graph[id] = [];
+
+      studentMap[id] = {
+        _id: id,
         fullName: student.fullName,
         email: student.email,
       };
     });
 
-    // 4. Calculate degree of every vertex
+    // 7. Build graph edges
+    let validConnections = 0;
+    let skippedConnections = 0;
+
+    connections.forEach((connection) => {
+      const requester = String(connection.requester);
+      const recipient = String(connection.recipient);
+
+      if (!graph[requester] || !graph[recipient]) {
+        skippedConnections++;
+        return;
+      }
+
+      if (!graph[requester].includes(recipient)) {
+        graph[requester].push(recipient);
+        graph[recipient].push(requester);
+        validConnections++;
+      }
+    });
+
+    // 8. Calculate degree and neighbors
     const studentNetwork = students.map((student) => {
       const id = student._id.toString();
 
@@ -281,14 +320,13 @@ const getConnectionGraph = async (req, res) => {
       };
     });
 
-    // 5. BFS - Breadth First Search
+    // 9. BFS
     const bfs = (startNode) => {
       if (!graph[startNode]) return [];
 
       const visited = new Set([startNode]);
       const queue = [startNode];
       const result = [];
-
       let front = 0;
 
       while (front < queue.length) {
@@ -306,7 +344,7 @@ const getConnectionGraph = async (req, res) => {
       return result;
     };
 
-    // 6. DFS - Depth First Search
+    // 10. DFS
     const dfs = (startNode) => {
       if (!graph[startNode]) return [];
 
@@ -322,10 +360,7 @@ const getConnectionGraph = async (req, res) => {
         visited.add(current);
         result.push(current);
 
-        // Reverse order to preserve adjacency-list traversal order
-        const neighbors = [...graph[current]].reverse();
-
-        neighbors.forEach((neighbor) => {
+        [...graph[current]].reverse().forEach((neighbor) => {
           if (!visited.has(neighbor)) {
             stack.push(neighbor);
           }
@@ -335,81 +370,79 @@ const getConnectionGraph = async (req, res) => {
       return result;
     };
 
-    // 7. Find connected components using BFS
+    // 11. Connected components
     const visited = new Set();
     const components = [];
 
-    students.forEach((student) => {
-      const id = student._id.toString();
+    Object.keys(graph).forEach((node) => {
+      if (visited.has(node)) return;
 
-      if (!visited.has(id)) {
-        const component = [];
-        const queue = [id];
-        visited.add(id);
+      const component = bfs(node);
 
-        let front = 0;
-
-        while (front < queue.length) {
-          const current = queue[front++];
-          component.push(current);
-
-          graph[current].forEach((neighbor) => {
-            if (!visited.has(neighbor)) {
-              visited.add(neighbor);
-              queue.push(neighbor);
-            }
-          });
-        }
-
-        components.push(component);
-      }
+      component.forEach((id) => visited.add(id));
+      components.push(component);
     });
 
-    // 8. Find most connected students
-    const highestDegree = Math.max(
+    // 12. Most connected students
+    const maxDegree = Math.max(
       0,
       ...studentNetwork.map((student) => student.connections)
     );
 
     const mostConnectedStudents = studentNetwork.filter(
       (student) =>
-        student.connections === highestDegree && highestDegree > 0
+        maxDegree > 0 && student.connections === maxDegree
     );
 
-    // 9. Get selected starting student from query parameter
+    // 13. Starting node
     const startNode = req.query.startNode || null;
 
     if (startNode && !graph[startNode]) {
       return res.status(400).json({
-        message: "Invalid starting student ID.",
+        message: "Invalid starting student ID",
       });
     }
 
-    // 10. Execute BFS and DFS from selected student
-    const bfsTraversal = startNode
-      ? bfs(startNode).map((id) => studentMap[id])
-      : [];
+    // 14. Debug logs
+    console.log("\n========== FINAL GRAPH DEBUG ==========");
+    console.log("Active students:", activeStudents.length);
+    console.log("Additional referenced students:", additionalStudents.length);
+    console.log("Total graph students:", students.length);
+    console.log("Accepted connections:", connections.length);
+    console.log("Valid edges:", validConnections);
+    console.log("Skipped edges:", skippedConnections);
+    console.log("Adjacency list:", graph);
 
-    const dfsTraversal = startNode
-      ? dfs(startNode).map((id) => studentMap[id])
-      : [];
+    console.log(
+      "Student degrees:",
+      studentNetwork.map((student) => ({
+        name: student.fullName,
+        degree: student.connections,
+      }))
+    );
 
-    // 11. Send graph and DSA results
-    res.status(200).json({
+    console.log("=======================================\n");
+
+    // 15. Send response
+    return res.status(200).json({
       totalStudents: students.length,
-      totalConnections: connections.length,
+      totalConnections: validConnections,
       totalComponents: components.length,
 
       studentNetwork,
       components,
       mostConnectedStudents,
       graph,
-
       startNode,
 
       traversals: {
-        bfs: bfsTraversal,
-        dfs: dfsTraversal,
+        bfs: startNode
+          ? bfs(startNode).map((id) => studentMap[id])
+          : [],
+
+        dfs: startNode
+          ? dfs(startNode).map((id) => studentMap[id])
+          : [],
       },
 
       algorithms: {
@@ -420,15 +453,19 @@ const getConnectionGraph = async (req, res) => {
         connectedComponents: "BFS-based component detection",
       },
     });
+
   } catch (error) {
     console.error("Connection graph error:", error);
 
-    res.status(500).json({
-      message: "Failed to generate connection graph.",
+    return res.status(500).json({
+      message: "Failed to generate connection graph",
+      error: error.message,
     });
   }
 };
 
+
+ 
 // ==========================================
 // ADMIN: ACTIVITY MONITORING
 // ==========================================
